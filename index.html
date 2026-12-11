@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Monthsary</title>
+<meta name="claude:search" content="A small romantic web page for a monthsary. A glowing heart seal opens like a love letter and reveals the words Happy Monthsary with a short sweet message and floating hearts. Dark plum and rose look, made to be opened from a printed QR code on a phone.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#2a1233;--bg2:#4a1d4f;--rose:#ff7a9c;--blush:#ffe3ea;--gold:#f5c26b;--ink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg) 70%);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;overflow-x:hidden}
+main{width:100%;max-width:420px;padding:24px 22px;position:relative;z-index:2}
+.seal{all:unset;cursor:pointer;display:block;margin:0 auto;width:min(62vw,240px);aspect-ratio:1;position:relative}
+.seal:focus-visible{outline:3px solid var(--gold);outline-offset:8px;border-radius:50%}
+.seal svg{width:100%;height:100%;filter:drop-shadow(0 0 28px rgba(255,122,156,.55));animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.hint{font-family:'Caveat',cursive;font-size:1.7rem;color:var(--blush);margin-top:22px}
+#letter{display:none}
+.open #intro{display:none}
+.open #letter{display:block;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+h1{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(3.4rem,17vw,5rem);line-height:.95;margin:0 0 18px;color:var(--rose);text-shadow:0 0 30px rgba(255,122,156,.45)}
+.msg{font-size:1.05rem;line-height:1.65;color:var(--blush);max-width:34ch;margin:0 auto 14px}
+.sign{font-family:'Caveat',cursive;font-size:1.9rem;color:var(--gold);margin-top:22px}
+button.again{all:unset;cursor:pointer;margin-top:26px;padding:12px 22px;border:1.5px solid var(--rose);border-radius:999px;color:var(--blush);font-weight:500}
+button.again:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button.again:active{background:rgba(255,122,156,.2)}
+.h{position:fixed;bottom:-40px;pointer-events:none;z-index:1;animation:up linear forwards;opacity:.9}
+@keyframes up{to{transform:translateY(-115vh) rotate(var(--r,20deg));opacity:0}}
+@media (prefers-reduced-motion:reduce){.seal svg{animation:none}.open #letter{animation:none}.h{display:none}}
+</style>
+</head>
+<body>
+<main id="app">
+  <section id="intro">
+    <button class="seal" id="seal" aria-label="Open your message">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88C20 66 8 48 8 32 8 19 18 10 30 10c8 0 15 4 20 11 5-7 12-11 20-11 12 0 22 9 22 22 0 16-12 34-42 56z" fill="#ff7a9c"/><path d="M28 24c-6 2-10 8-9 15" stroke="#ffe3ea" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/></svg>
+    </button>
+    <p class="hint">Tap the heart, I made this for you</p>
+  </section>
+  <section id="letter" aria-live="polite">
+    <h1>Happy Monthsary!</h1>
+    <p class="msg">Another month with you, and I'm still the luckiest person in the room.</p>
+    <p class="msg">Thank you for every laugh, every kilig, and every day you choose me. I love you, today and always.</p>
+    <p class="sign">Forever yours</p>
+    <button class="again" id="again">Send more hearts</button>
+  </section>
+</main>
+<script>
+(function(){
+  var app=document.getElementById('app');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var glyphs=['\u2764','\uD83D\uDC96','\uD83D\uDC95','\uD83D\uDC97','\uD83D\uDC9E'];
+  function burst(n){
+    if(reduce)return;
+    for(var i=0;i<n;i++){
+      var s=document.createElement('span');
+      s.className='h';
+      s.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+      s.style.left=(Math.random()*96)+'vw';
+      s.style.fontSize=(16+Math.random()*28)+'px';
+      s.style.animationDuration=(3.5+Math.random()*3.5)+'s';
+      s.style.animationDelay=(Math.random()*1.2)+'s';
+      s.style.setProperty('--r',(Math.random()*60-30)+'deg');
+      document.body.appendChild(s);
+      (function(el){setTimeout(function(){el.remove()},9000)})(s);
+    }
+  }
+  document.getElementById('seal').addEventListener('click',function(){
+    app.classList.add('open');burst(34);
+  });
+  document.getElementById('again').addEventListener('click',function(){burst(30)});
+})();
+</script>
+</body>
+</html>
